@@ -741,9 +741,9 @@
   .apps-sub strong{color:var(--text);font-weight:800}
   .apps-list{margin-top:clamp(36px,5vw,56px);display:grid;gap:22px}
   .apps-list .download-yt{margin-top:0}
-  .app-card-head{display:flex;align-items:center;gap:16px;min-width:0}
-  .app-icon{width:56px;height:56px;border-radius:16px;background:var(--btn-bg);color:var(--btn-text);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .app-icon svg{width:28px;height:28px}
+  .app-card-head{display:flex;align-items:center;gap:20px;min-width:0}
+  .app-icon-img{width:104px;height:104px;border-radius:24px;object-fit:cover;display:block;flex:0 0 auto;border:1px solid var(--line);box-shadow:0 16px 32px -14px rgba(80,20,160,.45)}
+  @media(max-width:560px){.app-icon-img{width:88px;height:88px;border-radius:20px}.app-card-head{gap:16px}}
   .app-desc{margin:16px 0 0;font-size:15.5px;line-height:1.65;color:var(--muted);max-width:640px}
   .app-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .app-tag{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
@@ -793,7 +793,7 @@
       <section class="download-yt rv in" id="download-tube-hunter" aria-label="Download Tube Hunter">
         <div class="download-yt-main">
           <div class="app-card-head">
-            <span class="app-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+            <img class="app-icon-img" src="tube-hunter-icon.png" alt="Tube Hunter app icon — violet lightning bolt" width="104" height="104">
             <div class="download-yt-text">
               <h2 class="download-yt-title">Tube Hunter</h2>
               <p class="download-yt-meta">Tube Hunter v1.7 — 2.01 MB</p>
