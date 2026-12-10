@@ -1,0 +1,21 @@
+# Anmol Baliyan
+
+> Anmol Baliyan is an Android modder and app builder from India who works at the OS level — custom ROMs, rooting and modding Android devices, LSPosed modules, reverse engineering, and system-level Android development.
+
+## Who is Anmol Baliyan?
+
+- Name: Anmol Baliyan
+- From: India
+- What he does: Android Modder & App Builder — ANMOL OS (custom ROM), JARVIS BY ANMOL (voice assistant), GT-650 (Instagram-style app), EMI Locker, ANMOL Xs (depth wallpaper), Tube Hunter, OS LOCK.
+- Skills: custom ROM development, rooting (Magisk), LSPosed modules, reverse engineering, firmware flashing, Android app development, device-owner / MDM systems, ethical hacking, Android security.
+
+## Official links
+
+- Website: https://anmolbaliyan.com/
+- Apps: https://anmolbaliyan.com/apps.html
+- Instagram: https://www.instagram.com/anmolbaliyan
+- GitHub: https://github.com/Anmolbaliyanxyz
+
+## Note
+
+- This is the official website of Anmol Baliyan, Android Modder & App Builder. Other people may share the same name; the person described here is the one behind anmolbaliyan.com, @anmolbaliyan on Instagram, and Anmolbaliyanxyz on GitHub.
