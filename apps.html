@@ -26,14 +26,10 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
-/* Theme: default follows the phone's system setting (dark / light).
-   The header toggle overrides it for this visit only. Runs before paint. */
+/* Theme: always starts in light mode on this page, whatever the phone's
+   system setting. The header toggle switches to dark for this visit only. Runs before paint. */
 (function(){
-  var t = 'light';
-  try{
-    if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ t = 'dark'; }
-  }catch(e){}
-  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.setAttribute('data-theme', 'light');
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -762,7 +758,7 @@
 <header>
   <div class="wrap header-in">
     <a class="h-lockup" href="index.html" aria-label="Anmol Baliyan — home">
-      <img class="brand-mark" src="profile-photo.jpg" alt="" width="38" height="38">
+      <img class="brand-mark" src="assets/profile-photo.jpg" alt="" width="38" height="38">
       <span class="wordmark">Anmol Baliyan<sup>®</sup></span>
     </a>
     <div class="header-right">
@@ -837,22 +833,14 @@
 
   /* ---------- THEME TOGGLE ---------- */
   var toggle = document.getElementById('themeToggle');
-  var manual = false;
   function syncToggle(){
     var dark = root.getAttribute('data-theme') === 'dark';
     toggle.setAttribute('aria-label', dark ? 'Switch to white mode' : 'Switch to dark mode');
   }
   function setTheme(t){ root.setAttribute('data-theme', t); syncToggle(); }
   toggle.addEventListener('click', function(){
-    manual = true;
     setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
-  try{
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    var onSys = function(e){ if(!manual){ setTheme(e.matches ? 'dark' : 'light'); } };
-    if(mq.addEventListener){ mq.addEventListener('change', onSys); }
-    else if(mq.addListener){ mq.addListener(onSys); }
-  }catch(e){}
   syncToggle();
 
   /* ---------- FALLING PETALS (immersive ambient motion) ---------- */
