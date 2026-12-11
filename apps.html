@@ -944,8 +944,11 @@
   var ytInput = document.getElementById('ytPassInput');
   var ytError = document.getElementById('ytPassError');
   var ytSuccess = document.getElementById('ytPassSuccess');
-  var YT_PASSWORD = 'ANMOL1X';
-  var YT_DOWNLOAD_URL = 'https://anmolbaliyan.com/TUBE-HUNTER-v2.1.apk';
+  /* The download URL ships only as AES-GCM ciphertext. The key is derived
+     from the password the visitor types (PBKDF2) — neither the password nor
+     the plain URL exists anywhere in this page. A wrong password simply
+     fails to decrypt. Blob layout: salt(16) + iv(12) + ciphertext + tag(16). */
+  var YT_URL_CIPHERTEXT = 'LA5fAySQn3kO/f7mOvR+Efrv30CZYSJJ6bLaEV+H0JdxrywmFgEMLClEdSMpzPLNJbqw9bwmDDuZtAnlAsWnu5sgG3pZklaoRUDBp/I/uvo8H8UtQzztMXc=';
   if(!ytBtn || !ytBox){ return; }
   ytBtn.addEventListener('click', function(){
     var willShow = ytBox.hidden;
@@ -961,23 +964,41 @@
       if(ytError){ ytError.textContent = ''; }
     });
   }
+  function decryptDownloadUrl(password){
+    var raw = Uint8Array.from(atob(YT_URL_CIPHERTEXT), function(ch){ return ch.charCodeAt(0); });
+    var salt = raw.slice(0, 16), iv = raw.slice(16, 28), data = raw.slice(28);
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+      .then(function(baseKey){
+        return crypto.subtle.deriveKey(
+          { name:'PBKDF2', salt:salt, iterations:100000, hash:'SHA-256' },
+          baseKey, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+      })
+      .then(function(key){
+        return crypto.subtle.decrypt({ name:'AES-GCM', iv:iv }, key, data);
+      })
+      .then(function(buf){ return new TextDecoder().decode(buf); });
+  }
   ytBox.addEventListener('submit', function(e){
     e.preventDefault();
     var val = ytInput ? ytInput.value : '';
-    if(val === YT_PASSWORD){
+    if(!(window.crypto && crypto.subtle)){
+      if(ytError){ ytError.textContent = 'This browser cannot check the password. Try a modern browser.'; }
+      return;
+    }
+    decryptDownloadUrl(val).then(function(url){
       if(ytError){ ytError.textContent = ''; }
       if(ytSuccess){ ytSuccess.hidden = false; }
       var a = document.createElement('a');
-      a.href = YT_DOWNLOAD_URL;
-      a.setAttribute('download', 'TUBE-HUNTER-v2.1.apk');
+      a.href = url;
+      a.setAttribute('download', 'TUBE-HUNTER.apk');
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-    } else {
+    }).catch(function(){
       if(ytSuccess){ ytSuccess.hidden = true; }
       if(ytError){ ytError.textContent = 'Wrong password. Try again.'; }
       if(ytInput){ ytInput.focus(); ytInput.select(); }
-    }
+    });
   });
 })();
 </script>
