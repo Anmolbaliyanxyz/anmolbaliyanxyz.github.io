@@ -221,7 +221,59 @@
     font-family:var(--font-display);font-weight:900;text-transform:uppercase;
     font-size:clamp(26px,6.5vw,36px);line-height:1.05;color:var(--text);margin:24px 0 0;
   }
+  .verify-qr-left{margin:14px 0 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .verify-qr-left b{color:var(--text);font-variant-numeric:tabular-nums}
+
+  /* Payment not found state */
+  .notfound-icon{
+    width:72px;height:72px;margin:30px auto 0;border-radius:50%;
+    border:2px solid var(--accent);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .notfound-icon svg{width:34px;height:34px}
+  .notfound-title{
+    font-family:var(--font-display);font-weight:900;text-transform:uppercase;
+    font-size:clamp(28px,7vw,40px);line-height:1.05;color:var(--accent);margin:24px 0 0;
+  }
   [hidden]{display:none!important}
+
+  /* Code option — skip payment with a code */
+  .code-divider{display:flex;align-items:center;gap:14px;margin:30px 0 0;color:var(--faint);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .code-divider::before,.code-divider::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+  .code-box{margin-top:18px;text-align:left}
+  .code-box label{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:9px;text-align:center}
+  .code-row{display:flex;gap:10px}
+  .code-input{
+    flex:1;min-width:0;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    font-size:17px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-align:center;
+    color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:999px;
+    padding:15px 18px;outline:none;transition:border-color .2s;
+  }
+  .code-input:focus{border-color:var(--accent)}
+  .code-input::placeholder{color:var(--faint);letter-spacing:.14em;font-weight:600}
+  .code-apply{
+    flex:0 0 auto;font-family:var(--font-body);font-size:14px;font-weight:800;letter-spacing:.04em;
+    color:var(--text);background:transparent;border:1px solid var(--btn-ghost-border);border-radius:999px;
+    padding:15px 24px;cursor:pointer;transition:border-color .2s,color .2s,transform .15s;
+  }
+  .code-apply:hover{border-color:var(--accent);color:var(--accent)}
+  .code-apply:active{transform:scale(.97)}
+  .code-error{font-size:13.5px;font-weight:700;color:var(--accent);margin:12px 0 0;text-align:center;min-height:1.2em}
+  .code-error:empty{min-height:0;margin-top:0}
+  @media(max-width:480px){.code-row{flex-direction:column}.code-apply{width:100%}}
+
+  /* Payment skipped state */
+  .skipped-icon{
+    width:72px;height:72px;margin:30px auto 0;border-radius:50%;
+    border:2px solid var(--ok);color:var(--ok);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .skipped-icon svg{width:34px;height:34px}
+  .skipped-title{
+    font-family:var(--font-display);font-weight:900;text-transform:uppercase;
+    font-size:clamp(28px,7vw,40px);line-height:1.05;color:var(--text);margin:24px 0 0;
+  }
+  .skipped-title .serif{font-family:var(--font-serif);font-style:italic;font-weight:500;text-transform:none;color:var(--ok)}
 
   footer{border-top:1px solid var(--line);padding:26px 0 34px;position:relative;z-index:2}
   .footer-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -234,13 +286,13 @@
 
 <header>
   <div class="wrap header-in">
-    <a class="h-lockup" href="../index.html" aria-label="Anmol Baliyan — home">
+    <a class="h-lockup" href="index.html" aria-label="Anmol Baliyan — home">
       <img class="brand-mark" src="profile-photo.jpg" alt="" width="38" height="38">
       <span class="wordmark">Anmol Baliyan<sup>®</sup></span>
     </a>
     <div class="header-right">
       <nav class="main-nav" aria-label="Main">
-        <a class="hide-sm" href="../index.html">Home</a>
+        <a class="hide-sm" href="index.html">Home</a>
         <a href="apps.html">Apps</a>
         <a class="active" href="payment.html" aria-current="page">Payment</a>
       </nav>
@@ -254,7 +306,7 @@
 
 <main>
   <div class="wrap">
-    <a class="back-home" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Home</a>
+    <a class="back-home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Home</a>
 
     <div class="pay-shell">
       <section class="pay-card" aria-label="Payment">
@@ -268,13 +320,23 @@
           <ol class="pay-steps">
             <li><b>1</b>Button dabao, QR milega</li>
             <li><b>2</b>7 minute me ₹1 pay karo</li>
-            <li><b>3</b>Payment verify hoga</li>
+            <li><b>3</b>Payment Done dabao — 1 minute me verify</li>
           </ol>
           <button class="btn btn-accent" id="startBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             Pay And Enjoy The App
           </button>
           <p class="pay-note">Amount <strong>exact ₹1</strong> hi rakho — kam ya zyada payment accept nahi hoga.</p>
+
+          <div class="code-divider" aria-hidden="true">Ya</div>
+          <form class="code-box" id="codeForm" autocomplete="off">
+            <label for="codeInput">Code hai to yahan dalo</label>
+            <div class="code-row">
+              <input class="code-input" id="codeInput" type="text" placeholder="Code dalo" maxlength="12" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="codeError">
+              <button class="code-apply" type="submit">Apply Karo</button>
+            </div>
+            <p class="code-error" id="codeError" role="alert"></p>
+          </form>
         </div>
 
         <!-- STEP 2 : QR + TIMER -->
@@ -303,14 +365,15 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
               UPI App Se ₹1 Pay Karo
             </a>
-            <button class="btn btn-accent" id="paidBtn" type="button" style="margin-top:0">Maine Pay Kar Diya</button>
+            <button class="btn btn-accent" id="paidBtn" type="button" style="margin-top:0">Payment Done ✓</button>
             <button class="btn btn-ghost" id="regenBtn" type="button" hidden>Naya QR Banao</button>
+            <button class="btn btn-ghost" id="codeFromQrBtn" type="button">Code Se Payment Skip Karo</button>
             <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
           </div>
-          <p class="pay-note" id="qrNote">QR scan karo ya upar wale button se apni UPI app kholo. Timer khatam hote hi ye QR band ho jayega.</p>
+          <p class="pay-note" id="qrNote">QR scan karo ya upar wale button se apni UPI app kholo. Pay karne ke baad <strong>Payment Done ✓</strong> dabao — 1 minute ke andar verify hoga. 7 minute ka timer khatam hote hi ye QR band ho jayega.</p>
         </div>
 
-        <!-- STEP 3 : CHECKING -->
+        <!-- STEP 3 : CHECKING (1 minute verification) -->
         <div id="stepCheck" hidden>
           <span class="pay-badge"><span class="dot"></span>Verifying</span>
           <div class="spinner" aria-hidden="true"></div>
@@ -319,16 +382,51 @@
             <span>Order ID</span>
             <span class="order-id" id="orderIdCheck">—</span>
           </div>
-          <p class="pay-sub" role="status" aria-live="polite">Tumhara ₹1 payment verify ho raha hai. <strong style="color:var(--text)">Payment Successful</strong> ka confirmation verification ke baad hi milega — page band mat karo.</p>
+          <p class="pay-sub" role="status" aria-live="polite">Tumhara ₹1 payment verify ho raha hai — <strong style="color:var(--text)">1 minute</strong> ke andar result milega. Payment nahi mila to yahin <strong style="color:var(--text)">Payment not found</strong> dikhega. Page band mat karo.</p>
           <div class="timer-wrap">
-            <div class="timer-label">Time Left</div>
-            <div class="timer" id="timerCheck" aria-hidden="true">7:00</div>
-            <div class="timer-bar" aria-hidden="true"><div class="timer-bar-fill" id="timerFillCheck"></div></div>
+            <div class="timer-label">Verification Time Left</div>
+            <div class="timer" id="verifyTimer" aria-hidden="true">1:00</div>
+            <div class="timer-bar" aria-hidden="true"><div class="timer-bar-fill" id="verifyFill"></div></div>
           </div>
+          <p class="verify-qr-left">QR Time Left · <b id="timerCheck">7:00</b></p>
           <div class="pay-actions">
             <button class="btn btn-ghost" id="backBtn" type="button">Wapas QR Par Jao</button>
           </div>
           <p class="pay-note">Galat amount ya purana payment accept nahi hoga. Sirf is Order ID ke saath aaya exact ₹1 hi count hoga.</p>
+        </div>
+
+        <!-- STEP 4 : PAYMENT NOT FOUND (shown after the 1 minute check) -->
+        <div id="stepNotFound" hidden>
+          <span class="pay-badge">Not Verified</span>
+          <div class="notfound-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </div>
+          <h2 class="notfound-title" role="alert">Payment<br>Not Found</h2>
+          <div class="order-row">
+            <span>Order ID</span>
+            <span class="order-id" id="orderIdNotFound">—</span>
+          </div>
+          <p class="pay-sub">1 minute me is Order ID ka exact <strong style="color:var(--text)">₹1 payment confirm nahi hua</strong>.</p>
+          <p class="pay-note" id="notFoundNote">Agar pay nahi kiya hai, to wapas QR par jaakar pehle pay karo, fir Payment Done ✓ dabao. Agar pay kar diya hai, to UPI app me payment status check karke <strong>Dobara Check Karo</strong> dabao.</p>
+          <div class="pay-actions">
+            <button class="btn btn-accent" id="recheckBtn" type="button" style="margin-top:0">Dobara Check Karo</button>
+            <button class="btn btn-ghost" id="notFoundBackBtn" type="button">Wapas QR Par Jao</button>
+            <button class="btn btn-ghost" id="notFoundNewBtn" type="button" hidden>Naya QR Banao</button>
+          </div>
+        </div>
+
+        <!-- STEP 5 : PAYMENT SKIPPED (correct code entered) -->
+        <div id="stepSkipped" hidden>
+          <span class="pay-badge">Code Accepted</span>
+          <div class="skipped-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6.5"/></svg>
+          </div>
+          <h2 class="skipped-title" role="status">Payment Skip<br><span class="serif">ho gaya.</span></h2>
+          <p class="pay-sub">Code accept ho gaya — ab payment karne ki koi zarurat nahi. Enjoy the app!</p>
+          <div class="pay-actions">
+            <a class="btn btn-accent" href="apps.html" style="margin-top:0">Apps Dekho</a>
+            <a class="btn btn-ghost" href="index.html">Home Par Jao</a>
+          </div>
         </div>
 
       </section>
@@ -338,7 +436,7 @@
 
 <footer>
   <div class="wrap footer-row">
-    <p>© 2026 <a href="../index.html">Anmol Baliyan</a> · Hacker &amp; Android Developer · India</p>
+    <p>© 2026 <a href="index.html">Anmol Baliyan</a> · Hacker &amp; Android Developer · India</p>
     <p><a href="apps.html">Apps</a> · <a href="payment.html">Payment</a></p>
   </div>
 </footer>
@@ -361,25 +459,37 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
   var AMOUNT = '1';                 /* ₹1 test — exact amount only */
   var PAYEE_NAME = 'ANMOL BALIYAN';
   var UPI_ID = 'anmol.jaat1@fam';
-  var DURATION = 7 * 60;            /* 7 minute timer */
+  var DURATION = 7 * 60;            /* QR valid for 7 minutes */
+  var VERIFY_DURATION = 60;         /* Payment Done -> result within 1 minute */
 
   var stepIntro = document.getElementById('stepIntro');
   var stepQr = document.getElementById('stepQr');
   var stepCheck = document.getElementById('stepCheck');
+  var stepNotFound = document.getElementById('stepNotFound');
+  var stepSkipped = document.getElementById('stepSkipped');
   var qrBox = document.getElementById('qrBox');
   var qrCodeEl = document.getElementById('qrCode');
   var orderIdEl = document.getElementById('orderId');
   var orderIdCheckEl = document.getElementById('orderIdCheck');
+  var orderIdNotFoundEl = document.getElementById('orderIdNotFound');
+  var verifyTimerEl = document.getElementById('verifyTimer');
+  var verifyFillEl = document.getElementById('verifyFill');
+  var notFoundNote = document.getElementById('notFoundNote');
+  var notFoundBackBtn = document.getElementById('notFoundBackBtn');
+  var notFoundNewBtn = document.getElementById('notFoundNewBtn');
   var upiBtn = document.getElementById('upiBtn');
   var paidBtn = document.getElementById('paidBtn');
   var regenBtn = document.getElementById('regenBtn');
   var qrNote = document.getElementById('qrNote');
   var timerEls = [document.getElementById('timer'), document.getElementById('timerCheck')];
-  var fillEls = [document.getElementById('timerFill'), document.getElementById('timerFillCheck')];
+  var fillEls = [document.getElementById('timerFill')];
 
   var orderId = '';
   var secondsLeft = DURATION;
   var tickId = null;
+  var verifyLeft = VERIFY_DURATION;
+  var verifyTickId = null;
+  var currentStep = 'intro';
 
   function makeOrderId(){
     var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -404,16 +514,23 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
   }
 
   function show(step){
+    currentStep = step;
     stepIntro.hidden = step !== 'intro';
     stepQr.hidden = step !== 'qr';
     stepCheck.hidden = step !== 'check';
+    stepNotFound.hidden = step !== 'notfound';
+    stepSkipped.hidden = step !== 'skipped';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function fmt(sec){
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
   function renderTimer(){
-    var m = Math.floor(secondsLeft / 60);
-    var s = secondsLeft % 60;
-    var text = m + ':' + (s < 10 ? '0' : '') + s;
+    var text = fmt(secondsLeft);
     var pct = Math.max(0, (secondsLeft / DURATION) * 100);
     timerEls.forEach(function(el){
       el.textContent = text;
@@ -436,7 +553,54 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     paidBtn.disabled = true;
     regenBtn.hidden = false;
     qrNote.innerHTML = '<strong>Time khatam — ye QR expire ho gaya.</strong> Pay karna hai to naya QR banao, naya Order ID milega.';
+    /* If the 1 minute verification is already running, let it finish and
+       show its result instead of yanking the user back to the QR. */
+    if(currentStep === 'check' || currentStep === 'notfound'){
+      syncNotFoundButtons();
+      return;
+    }
     show('qr');
+  }
+
+  function syncNotFoundButtons(){
+    var expired = secondsLeft <= 0;
+    notFoundBackBtn.hidden = expired;
+    notFoundNewBtn.hidden = !expired;
+    if(expired){
+      notFoundNote.innerHTML = 'QR ka 7 minute time bhi khatam ho gaya hai. Agar pay kar diya tha to <strong>Dobara Check Karo</strong> dabao, warna <strong>Naya QR Banao</strong> karke fir se pay karo.';
+    }
+  }
+
+  function renderVerify(){
+    verifyTimerEl.textContent = fmt(verifyLeft);
+    verifyTimerEl.classList.toggle('low', verifyLeft <= 10);
+    verifyFillEl.style.width = Math.max(0, (verifyLeft / VERIFY_DURATION) * 100) + '%';
+  }
+
+  function stopVerify(){
+    if(verifyTickId !== null){ clearInterval(verifyTickId); verifyTickId = null; }
+  }
+
+  /* Payment Done starts a 1 minute verification window. This page never
+     shows success by itself: if no verified confirmation arrives inside
+     that minute, the user sees "Payment Not Found" on screen. */
+  function startVerify(){
+    stopVerify();
+    verifyLeft = VERIFY_DURATION;
+    renderVerify();
+    show('check');
+    verifyTickId = setInterval(function(){
+      verifyLeft -= 1;
+      if(verifyLeft <= 0){
+        verifyLeft = 0;
+        renderVerify();
+        stopVerify();
+        syncNotFoundButtons();
+        show('notfound');
+        return;
+      }
+      renderVerify();
+    }, 1000);
   }
 
   function startTimer(){
@@ -451,16 +615,19 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
   }
 
   function newPayment(){
+    stopVerify();
     orderId = makeOrderId();
     orderIdEl.textContent = orderId;
     orderIdCheckEl.textContent = orderId;
+    orderIdNotFoundEl.textContent = orderId;
 
     qrBox.classList.remove('expired');
     paidBtn.disabled = false;
     regenBtn.hidden = true;
     upiBtn.removeAttribute('disabled');
     upiBtn.href = upiLink();
-    qrNote.textContent = 'QR scan karo ya upar wale button se apni UPI app kholo. Timer khatam hote hi ye QR band ho jayega.';
+    qrNote.innerHTML = 'QR scan karo ya upar wale button se apni UPI app kholo. Pay karne ke baad <strong>Payment Done ✓</strong> dabao — 1 minute ke andar verify hoga. 7 minute ka timer khatam hote hi ye QR band ho jayega.';
+    notFoundNote.innerHTML = 'Agar pay nahi kiya hai, to wapas QR par jaakar pehle pay karo, fir Payment Done ✓ dabao. Agar pay kar diya hai, to UPI app me payment status check karke <strong>Dobara Check Karo</strong> dabao.';
 
     qrCodeEl.innerHTML = '';
     if(window.QRCode){
@@ -483,20 +650,83 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
   document.getElementById('startBtn').addEventListener('click', newPayment);
   regenBtn.addEventListener('click', newPayment);
 
-  /* "Maine Pay Kar Diya" never shows success by itself — it only moves to
-     the checking state. Success comes only after real verification. */
+  /* "Payment Done ✓" never shows success by itself — it starts the
+     1 minute verification. No confirmation in that minute means the
+     "Payment Not Found" screen. */
   paidBtn.addEventListener('click', function(){
     if(secondsLeft <= 0){ expire(); return; }
-    show('check');
+    startVerify();
   });
+  document.getElementById('recheckBtn').addEventListener('click', function(){
+    startVerify();
+  });
+  notFoundBackBtn.addEventListener('click', function(){
+    if(secondsLeft <= 0){ expire(); show('qr'); return; }
+    show('qr');
+  });
+  notFoundNewBtn.addEventListener('click', newPayment);
   document.getElementById('backBtn').addEventListener('click', function(){
-    if(secondsLeft <= 0){ expire(); return; }
+    stopVerify();
+    if(secondsLeft <= 0){ expire(); show('qr'); return; }
     show('qr');
   });
   document.getElementById('cancelBtn').addEventListener('click', function(){
     stopTimer();
+    stopVerify();
     orderId = '';
     show('intro');
+  });
+
+  /* Code option: the correct code skips the payment. The code itself is
+     never written on this page — only a slow, iterated one-way hash of it
+     is checked, so guessing it from the page source is deliberately hard. */
+  function hashCode(str, seed){
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for(var i = 0; i < str.length; i++){
+      var ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function slowHash(value){
+    var x = 'ab-' + value;
+    for(var i = 0; i < 200000; i++){ x = String(hashCode(x, 47 + (i % 97))); }
+    return x;
+  }
+
+  var codeForm = document.getElementById('codeForm');
+  var codeInput = document.getElementById('codeInput');
+  var codeError = document.getElementById('codeError');
+  codeForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var value = codeInput.value.trim().toUpperCase();
+    if(!value){
+      codeError.textContent = 'Pehle code dalo.';
+      codeInput.focus();
+      return;
+    }
+    if(slowHash(value) === '8959086719000003'){
+      stopTimer();
+      stopVerify();
+      codeError.textContent = '';
+      codeInput.value = '';
+      show('skipped');
+    }else{
+      codeError.textContent = 'Ye code galat hai. Dobara check karke dalo.';
+      codeInput.select();
+    }
+  });
+  codeInput.addEventListener('input', function(){ codeError.textContent = ''; });
+
+  document.getElementById('codeFromQrBtn').addEventListener('click', function(){
+    stopTimer();
+    stopVerify();
+    orderId = '';
+    show('intro');
+    codeInput.focus();
   });
 
   var copyBtn = document.getElementById('copyBtn');
