@@ -177,11 +177,71 @@
     padding:8px 14px;cursor:pointer;transition:border-color .2s;
   }
   .copy-btn:hover{border-color:var(--accent)}
-  .qr-box{
-    margin:24px auto 0;width:min(300px,100%);aspect-ratio:1;
-    background:#fff;border:1px solid var(--line);border-radius:20px;
-    display:flex;align-items:center;justify-content:center;padding:18px;position:relative;
+  /* Aesthetic QR backdrop — layered mesh glow + dot grid + glass sheen.
+     The QR itself stays pure black-on-white with its quiet zone intact,
+     so scanning is never affected. */
+  .qr-stage{
+    margin:28px auto 0;width:min(368px,100%);position:relative;isolation:isolate;overflow:hidden;
+    padding:26px 24px;border-radius:32px;
+    border:1px solid rgba(255,255,255,.65);
+    background:
+      radial-gradient(240px 200px at 12% 0%,rgba(225,6,0,.20),transparent 64%),
+      radial-gradient(260px 220px at 96% 12%,rgba(150,47,191,.18),transparent 66%),
+      radial-gradient(280px 240px at 88% 104%,rgba(79,91,213,.16),transparent 68%),
+      radial-gradient(220px 190px at 4% 96%,rgba(255,171,92,.30),transparent 66%),
+      linear-gradient(145deg,#fff8f1 0%,#ffe9e4 42%,#f1eaff 78%,#e8efff 100%);
+    box-shadow:
+      0 34px 64px -28px rgba(225,6,0,.35),
+      0 18px 38px -22px rgba(79,91,213,.38),
+      inset 0 1px 0 rgba(255,255,255,.9),
+      inset 0 -1px 0 rgba(255,255,255,.45);
   }
+  html[data-theme="dark"] .qr-stage{
+    border-color:rgba(255,255,255,.14);
+    background:
+      radial-gradient(240px 200px at 12% 0%,rgba(255,64,51,.30),transparent 64%),
+      radial-gradient(260px 220px at 96% 12%,rgba(150,47,191,.28),transparent 66%),
+      radial-gradient(280px 240px at 88% 104%,rgba(79,91,213,.26),transparent 68%),
+      radial-gradient(220px 190px at 4% 96%,rgba(255,122,56,.18),transparent 66%),
+      linear-gradient(145deg,#1c1116 0%,#17111f 48%,#0e1226 100%);
+    box-shadow:
+      0 34px 64px -28px rgba(255,64,51,.40),
+      0 18px 38px -22px rgba(79,91,213,.45),
+      inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  /* fine dot grid, fading toward the QR */
+  .qr-stage::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(rgba(11,11,11,.16) 1px,transparent 1.25px);
+    background-size:15px 15px;
+    -webkit-mask-image:radial-gradient(closest-side at 50% 50%,transparent 58%,#000 100%);
+    mask-image:radial-gradient(closest-side at 50% 50%,transparent 58%,#000 100%);
+  }
+  html[data-theme="dark"] .qr-stage::before{background-image:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1.25px)}
+  /* slow glass sheen sweeping the frame (never over the QR modules) */
+  .qr-stage::after{
+    content:"";position:absolute;inset:-40% -70%;z-index:1;pointer-events:none;
+    background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);
+    transform:translateX(-55%);
+    animation:qrSheen 5.5s ease-in-out infinite;
+  }
+  html[data-theme="dark"] .qr-stage::after{background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%)}
+  @keyframes qrSheen{0%,55%{transform:translateX(-55%)}90%,100%{transform:translateX(55%)}}
+  @media (prefers-reduced-motion: reduce){.qr-stage::after{animation:none;opacity:0}}
+  /* scan-corner brackets framing the white card */
+  .qr-corner{position:absolute;z-index:3;width:26px;height:26px;pointer-events:none;border:0 solid var(--accent)}
+  .qr-corner.tl{top:12px;left:12px;border-top-width:3px;border-left-width:3px;border-top-left-radius:14px}
+  .qr-corner.tr{top:12px;right:12px;border-top-width:3px;border-right-width:3px;border-top-right-radius:14px}
+  .qr-corner.bl{bottom:12px;left:12px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:14px}
+  .qr-corner.br{bottom:12px;right:12px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:14px}
+  .qr-box{
+    margin:0 auto;width:min(272px,100%);aspect-ratio:1;position:relative;z-index:2;
+    background:#fff;border:1px solid rgba(255,255,255,.9);border-radius:24px;
+    display:flex;align-items:center;justify-content:center;padding:16px;
+    box-shadow:0 22px 44px -18px rgba(11,11,11,.38),0 0 0 6px rgba(255,255,255,.35);
+  }
+  html[data-theme="dark"] .qr-box{box-shadow:0 22px 44px -16px rgba(0,0,0,.75),0 0 0 6px rgba(255,255,255,.08)}
+  @media(max-width:480px){.qr-stage{padding:22px 18px;border-radius:28px}.qr-box{padding:13px;border-radius:20px}}
   .qr-box img,.qr-box canvas,.qr-box table{max-width:100%!important;height:auto!important}
   .qr-box.expired #qrCode{filter:blur(7px);opacity:.45}
   .qr-expired-tag{
@@ -348,9 +408,15 @@
             <button class="copy-btn" id="copyBtn" type="button">Copy</button>
           </div>
 
-          <div class="qr-box" id="qrBox">
-            <div id="qrCode" aria-label="UPI QR code for ₹1 payment"></div>
-            <div class="qr-expired-tag">QR Expired</div>
+          <div class="qr-stage">
+            <span class="qr-corner tl" aria-hidden="true"></span>
+            <span class="qr-corner tr" aria-hidden="true"></span>
+            <span class="qr-corner bl" aria-hidden="true"></span>
+            <span class="qr-corner br" aria-hidden="true"></span>
+            <div class="qr-box" id="qrBox">
+              <div id="qrCode" aria-label="UPI QR code for ₹1 payment"></div>
+              <div class="qr-expired-tag">QR Expired</div>
+            </div>
           </div>
           <p class="pay-to">₹1 <span>to</span> ANMOL BALIYAN</p>
 
