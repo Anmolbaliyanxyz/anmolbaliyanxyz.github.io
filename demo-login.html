@@ -7,21 +7,20 @@
 <title>DEMO Fake Login — Practice Only — Do Not Use</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-  body { background:#0a0714; color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
-  .card { background:#140d26; border:1px solid #2d1d4d; border-radius:18px; padding:28px 22px; width:100%; max-width:360px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.5); }
+  body { background:#0a0a0a; color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .card { background:#141414; border:1px solid #2e2e2e; border-radius:18px; padding:28px 22px; width:100%; max-width:360px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.6); }
   .demo { background:#b91c1c; color:#fff; font-weight:bold; font-size:14px; letter-spacing:1px; padding:9px; border-radius:8px; margin-bottom:10px; }
   .warn { color:#fca5a5; font-size:12px; margin-bottom:16px; }
   h1 { font-size:26px; letter-spacing:1px; }
-  h1 span { color:#a78bfa; }
-  p.sub { color:#9d8fc8; font-size:13px; margin:6px 0 20px; }
-  input { width:100%; padding:13px; margin-bottom:12px; border-radius:10px; border:1px solid #3a2a63; background:#0e0a1e; color:#fff; font-size:15px; outline:none; }
-  input:focus { border-color:#a78bfa; }
-  button { width:100%; padding:13px; border:none; border-radius:10px; background:linear-gradient(90deg,#7c3aed,#a78bfa); color:#12081f; font-weight:bold; font-size:16px; cursor:pointer; }
+  h1 span { color:#facc15; }
+  p.sub { color:#a3a3a3; font-size:13px; margin:6px 0 20px; }
+  input { width:100%; padding:13px; margin-bottom:12px; border-radius:10px; border:1px solid #3a3a3a; background:#0f0f0f; color:#fff; font-size:15px; outline:none; }
+  input:focus { border-color:#facc15; }
+  button { width:100%; padding:13px; border:none; border-radius:10px; background:linear-gradient(90deg,#ca8a04,#facc15); color:#1a1400; font-weight:bold; font-size:16px; cursor:pointer; }
   #msg { margin-top:16px; font-size:14px; min-height:20px; }
   .ok { color:#4ade80; }
   .bad { color:#f87171; }
-  .hint { margin-top:18px; color:#6b5b96; font-size:12px; }
-  .footer { margin-top:14px; color:#4a3d73; font-size:11px; }
+  .footer { margin-top:14px; color:#525252; font-size:11px; }
 </style>
 </head>
 <body>
@@ -29,24 +28,27 @@
   <div class="demo">DEMO — FAKE LOGIN — DO NOT USE</div>
   <div class="warn">Ye sirf practice ke liye hai. Apna asli password yahan mat dalna. Ye page kuch bhi save ya send nahi karta.</div>
   <h1>ANMOL <span>VAULT</span></h1>
-  <p class="sub">Security level 99%. Sirf 1% bug chhoda hai. Dhundh ke dikha.</p>
+  <p class="sub">Hard mode. Is baar kuch nahi chhoda hai.</p>
   <input id="user" type="text" placeholder="Username" autocomplete="off">
   <input id="pass" type="password" placeholder="Password">
   <button onclick="checkLogin()">UNLOCK</button>
   <div id="msg"></div>
-  <div class="hint">Hint: is baar password seedha nahi likha. Kuch ulta-pulta kiya hai.</div>
   <div class="footer">Developed By ANMOL BALIYAN</div>
 </div>
 <script>
-  var _k = 'OTk5bm9nYXJk';
-  function _x(s) { return btoa(s.split('').reverse().join('')); }
-  function checkLogin() {
+  var _h = 'bb534ed819329bb1e79ead121645d093806f29f5037ad000b6063fc4943ab5b7';
+  async function _sha(s) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+  }
+  async function checkLogin() {
     var u = document.getElementById('user').value.trim();
     var p = document.getElementById('pass').value;
     var msg = document.getElementById('msg');
-    if (u === 'anmol' && _x(p) === _k) {
+    var h = await _sha(p);
+    if (u === 'anmol' && h === _h) {
       msg.className = 'ok';
-      msg.innerHTML = 'VAULT KHUL GAYA! Secret code: ANMOL-LEVEL2-SECRET<br>Ab bata, 1% bug kya tha?';
+      msg.textContent = 'VAULT KHUL GAYA!';
     } else {
       msg.className = 'bad';
       msg.textContent = 'Galat username ya password.';
