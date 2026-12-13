@@ -796,10 +796,28 @@
     <p class="apps-sub rv in">Every app here is <strong>built by Anmol Baliyan</strong> — designed, coded and tested on real devices. Pick one and download it below.</p>
 
     <div class="apps-list">
-   <section>
-  <h2>ANMOL-MTK.apk</h2>
-  <p>Most Powerful MTK tool</p>
-  <a href="ANMOL-MTK.apk" download>Download</a>
+   <section class="download-yt rv in audit-aura" aria-label="Download ANMOL-MTK" style="background:linear-gradient(145deg,#17102a,#0d0a14 60%);color:#f5f3ff;border-color:rgba(139,92,246,.45)">
+        <div class="download-yt-main">
+          <div class="app-card-head">
+            <div class="app-icon-glyph" aria-hidden="true" style="background:linear-gradient(135deg,#8b5cf6,#4c1d95);color:#fff;box-shadow:0 12px 32px rgba(139,92,246,.45)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg></div>
+            <div class="download-yt-text">
+              <span class="app-tag" style="color:#e9d5ff;border-color:rgba(167,139,250,.55)">Premium</span>
+  <h2 class="download-yt-title" style="color:#fff;margin-top:8px">ANMOL-MTK</h2>
+  <p class="download-yt-meta" style="color:#c4b5fd">Most Powerful MTK tool</p>
+            </div>
+          </div>
+  <button class="download-yt-btn" id="mtkDownloadBtn" type="button" aria-expanded="false" aria-controls="mtkPassBox" style="background:#7c3aed;border-color:#7c3aed;color:#fff">Download</button>
+        </div>
+        <div class="app-tags"><span class="app-tag" style="color:#e9d5ff;border-color:rgba(167,139,250,.55)">Android APK</span><span class="app-tag" style="color:#e9d5ff;border-color:rgba(167,139,250,.55)">Premium</span></div>
+        <form class="download-yt-pass" id="mtkPassBox" hidden novalidate>
+          <label for="mtkPassInput" style="color:#e9d5ff">Enter password to download</label>
+          <div class="download-yt-pass-row">
+            <input class="download-yt-input" id="mtkPassInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter password" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(167,139,250,.5)">
+            <button class="download-yt-unlock" type="submit" style="background:#7c3aed;border-color:#7c3aed;color:#fff">Unlock &amp; Download</button>
+          </div>
+          <p class="download-yt-error" id="mtkPassError" aria-live="polite"></p>
+          <p class="download-yt-success" id="mtkPassSuccess" aria-live="polite" hidden>Password correct — your download is starting.</p>
+        </form>
    </section>
       <section class="download-yt rv in" id="download-anmol-audit" aria-label="Download ANMOL AUDIT">
         <div class="download-yt-main">
@@ -1062,6 +1080,37 @@
       if(hex===HASH){
         err.textContent='';ok.hidden=false;
         var a=document.createElement('a');a.href='ANMOL-AUDIT.apk';a.download='ANMOL-AUDIT.apk';document.body.appendChild(a);a.click();a.remove();
+      }else{
+        ok.hidden=true;err.textContent='Wrong password. Please try again.';input.select();
+      }
+    }).catch(function(){err.textContent='Something went wrong. Please try again.';});
+  });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('mtkDownloadBtn');
+  var box=document.getElementById('mtkPassBox');
+  var input=document.getElementById('mtkPassInput');
+  var err=document.getElementById('mtkPassError');
+  var ok=document.getElementById('mtkPassSuccess');
+  if(!btn||!box||!input){return;}
+  var HASH='5e0d6ac97bd4851172b4ac8264ebb623dc5668c47c3d24b414aea20a93176852';
+  btn.addEventListener('click',function(){
+    var open=box.hidden;
+    box.hidden=!open;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){err.textContent='';input.focus();}
+  });
+  box.addEventListener('submit',function(e){
+    e.preventDefault();
+    var val=input.value||'';
+    if(!window.crypto||!crypto.subtle){err.textContent='Secure check unavailable in this browser.';return;}
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(val)).then(function(buf){
+      var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+      if(hex===HASH){
+        err.textContent='';ok.hidden=false;
+        var a=document.createElement('a');a.href='ANMOL-MTK.apk';a.download='ANMOL-MTK.apk';document.body.appendChild(a);a.click();a.remove();
       }else{
         ok.hidden=true;err.textContent='Wrong password. Please try again.';input.select();
       }
